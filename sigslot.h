@@ -71,9 +71,11 @@ public:
         for (size_t i = 0; i < m_connected_slots.size(); ++i)
         {
             _connection_base* const conn = m_connected_slots[i];
-            if (conn && conn->dest() == pclass)
+            if (conn == NULL) continue;
+            has_slots* const dest = conn->dest();
+            if (dest == pclass)
             {
-                conn->dest()->_signal_disconnect(this);
+                dest->_signal_disconnect(this);
                 delete conn;
                 m_connected_slots[i] = NULL;
             }
